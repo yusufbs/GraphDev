@@ -1,0 +1,84 @@
+<div class="app-shell">
+  <!-- Top Application Bar -->
+  <header class="app-header">
+    <div class="brand">
+      <div class="brand-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+          <circle cx="18" cy="5" r="3"></circle>
+          <circle cx="6" cy="12" r="3"></circle>
+          <circle cx="18" cy="19" r="3"></circle>
+          <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+          <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <h1>GraphDev</h1>
+        <span class="tagline">Automated Architectural Visualizer</span>
+      </div>
+    </div>
+
+    <!-- Live Telemetry Stats -->
+    <div class="stats-bar">
+      <div class="stat-pill">
+        <span class="stat-num">{{ store.totalServicesCount() }}</span>
+        <span class="stat-label">Microservices</span>
+      </div>
+      <div class="stat-pill">
+        <span class="stat-num">{{ store.totalDependenciesCount() }}</span>
+        <span class="stat-label">Active Edges</span>
+      </div>
+    </div>
+
+    <!-- Header Actions -->
+    <div class="header-actions">
+      <button class="btn btn-primary" (click)="toggleManagerModal()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+          <line x1="12" y1="5" x2="12" y2="19"></line>
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+        </svg>
+        Register / Connect
+      </button>
+
+      <button class="btn btn-secondary icon-only" (click)="refreshGraph()" title="Refresh Graph Data">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+          <polyline points="23 4 23 10 17 10"></polyline>
+          <polyline points="1 20 1 14 7 14"></polyline>
+          <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Error Alert Banner -->
+  @if (store.errorMessage()) {
+    <div class="error-banner">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+        <circle cx="12" cy="12" r="10"></circle>
+        <line x1="12" y1="8" x2="12" y2="12"></line>
+        <line x1="12" y1="16" x2="12.01" y2="16"></line>
+      </svg>
+      <span>{{ store.errorMessage() }}</span>
+    </div>
+  }
+
+  <!-- Main Workspace -->
+  <main class="main-workspace">
+    <app-topology-viewer></app-topology-viewer>
+    <app-service-detail-drawer></app-service-detail-drawer>
+  </main>
+
+  <!-- Dependency Manager Slideover / Modal -->
+  @if (showManagerModal()) {
+    <div class="modal-backdrop" (click)="toggleManagerModal()">
+      <div class="modal-dialog" (click)="$event.stopPropagation()">
+        <header class="modal-header">
+          <h3>Microservice Architecture Hub</h3>
+          <button class="close-btn" (click)="toggleManagerModal()">✕</button>
+        </header>
+        <div class="modal-body">
+          <app-dependency-manager></app-dependency-manager>
+        </div>
+      </div>
+    </div>
+  }
+</div>

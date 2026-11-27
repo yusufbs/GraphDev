@@ -1,0 +1,67 @@
+<div class="topology-container">
+  <!-- Controls & Filters Toolbar -->
+  <header class="toolbar">
+    <div class="filter-group">
+      <div class="search-box">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input
+          type="text"
+          placeholder="Filter microservices by name, language..."
+          [value]="store.searchQuery()"
+          (input)="onSearchChange($event)"
+        />
+      </div>
+
+      <div class="select-group">
+        <label>Team:</label>
+        <select
+          [value]="store.filterTeam()"
+          (change)="onTeamFilterChange($any($event.target).value)"
+        >
+          @for (team of store.uniqueTeams(); track team) {
+            <option [value]="team">{{ team }}</option>
+          }
+        </select>
+      </div>
+
+      <div class="select-group">
+        <label>Environment:</label>
+        <select
+          [value]="store.filterEnvironment()"
+          (change)="onEnvironmentFilterChange($any($event.target).value)"
+        >
+          <option value="All">All Environments</option>
+          <option value="Prod">Production</option>
+          <option value="Staging">Staging</option>
+          <option value="Dev">Development</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="action-buttons">
+      <button class="btn btn-secondary" (click)="fitGraph()" title="Fit Viewport">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+          <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path>
+        </svg>
+        Fit
+      </button>
+      <button class="btn btn-secondary" (click)="resetZoom()" title="Reset Zoom">
+        1:1
+      </button>
+    </div>
+  </header>
+
+  <!-- Cytoscape Graph Canvas -->
+  <main class="canvas-wrapper">
+    @if (store.isLoading()) {
+      <div class="loading-overlay">
+        <div class="spinner"></div>
+        <span>Calculating topological layout...</span>
+      </div>
+    }
+    <div #cyContainer class="cy-canvas"></div>
+  </main>
+</div>

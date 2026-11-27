@@ -1,0 +1,113 @@
+@if (store.selectedNode(); as service) {
+  <aside class="detail-drawer">
+    <!-- Header -->
+    <header class="drawer-header">
+      <div class="title-wrap">
+        <h2>{{ service.name }}</h2>
+        <span class="badge" [class]="'badge-' + service.environment.toLowerCase()">
+          {{ service.environment }}
+        </span>
+      </div>
+      <button class="close-btn" (click)="closeDrawer()" aria-label="Close Drawer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </header>
+
+    <div class="drawer-content">
+      <!-- Service Metadata -->
+      <section class="section metadata-card">
+        <p class="description">{{ service.description || 'No description provided.' }}</p>
+        <div class="meta-grid">
+          <div class="meta-item">
+            <span class="meta-label">Owner Team</span>
+            <span class="meta-value">{{ service.ownerTeam }}</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Stack</span>
+            <span class="meta-value">{{ service.languageOrFramework }}</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Service ID</span>
+            <span class="meta-value mono">{{ service.serviceId }}</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Last Updated</span>
+            <span class="meta-value">{{ service.updatedAt | date:'medium' }}</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Downstream Impact Analysis Panel -->
+      <section class="section impact-section">
+        <div class="section-title-wrap">
+          <h3>Downstream Blast Radius</h3>
+          @if (store.downstreamImpact(); as impact) {
+            <span class="impact-badge" [class.danger]="impact.totalImpactedServices > 0">
+              {{ impact.totalImpactedServices }} Affected Service{{ impact.totalImpactedServices === 1 ? '' : 's' }}
+            </span>
+          }
+        </div>
+
+        @if (store.downstreamImpact(); as impact) {
+          @if (impact.totalImpactedServices === 0) {
+            <p class="no-impact-msg">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                <polyline points="22 4 12 14.01 9 11.01"></polyline>
+              </svg>
+              Isolated service. If this service fails, zero upstream consumers will be interrupted.
+            </p>
+          } @else {
+            <div class="impact-list">
+              <div class="impact-warning-banner">
+                Warning: Failure of <strong>{{ service.name }}</strong> will cascade down to the following services:
+              </div>
+              @for (item of impact.impactedServices; track item.serviceId) {
+                <div class="impact-item">
+                  <div class="impact-depth">Depth +{{ item.depthFromSource }}</div>
+                  <div class="impact-details">
+                    <span class="impact-name">{{ item.name }}</span>
+                    <span class="impact-comm">via {{ item.viaCommunicationType }}</span>
+                  </div>
+                  <span class="impact-team">{{ item.ownerTeam }}</span>
+                </div>
+              }
+            </div>
+          }
+        } @else {
+          <div class="skeleton-loader">Calculating recursive dependency chain...</div>
+        }
+      </section>
+
+      <!-- Exposed Endpoints -->
+      <section class="section">
+        <div class="section-title-wrap">
+          <h3>Exposed Endpoints ({{ service.endpoints.length }})</h3>
+        </div>
+
+        @if (service.endpoints.length === 0) {
+          <p class="empty-list">No endpoints registered for this service.</p>
+        } @else {
+          <div class="endpoints-list">
+            @for (ep of service.endpoints; track ep.endpointId) {
+              <div class="endpoint-card">
+                <div class="endpoint-header">
+                  <span class="method-badge" [class]="'method-' + ep.httpMethod.toLowerCase()">
+                    {{ ep.httpMethod }}
+                  </span>
+                  <code class="endpoint-path">{{ ep.path }}</code>
+                </div>
+                @if (ep.schemaDefinition) {
+                  <pre class="schema-preview"><code>{{ ep.schemaDefinition }}</code></pre>
+                }
+              </div>
+            }
+          </div>
+        }
+      </section>
+    </div>
+  </aside>
+}

@@ -1,0 +1,48 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GraphDev.Domain", "src\GraphDev.Domain\GraphDev.Domain.csproj", "{474F200A-5A06-444F-A299-4A9EB6C242A1}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GraphDev.Application", "src\GraphDev.Application\GraphDev.Application.csproj", "{22C23CAE-9219-4F54-9457-418E6DEEEAE2}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GraphDev.Infrastructure", "src\GraphDev.Infrastructure\GraphDev.Infrastructure.csproj", "{1D2E555C-756F-461F-A6CE-D6D23894CDE3}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GraphDev.Api", "src\GraphDev.Api\GraphDev.Api.csproj", "{B0C773D9-9233-4FE8-9411-92B104FDE7A4}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GraphDev.UnitTests", "tests\GraphDev.UnitTests\GraphDev.UnitTests.csproj", "{A69B9E77-7096-4A59-8669-786370487D43}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GraphDev.IntegrationTests", "tests\GraphDev.IntegrationTests\GraphDev.IntegrationTests.csproj", "{E8B52CC1-ED32-4740-977F-4B60020CD98B}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{474F200A-5A06-444F-A299-4A9EB6C242A1}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{474F200A-5A06-444F-A299-4A9EB6C242A1}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{474F200A-5A06-444F-A299-4A9EB6C242A1}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{474F200A-5A06-444F-A299-4A9EB6C242A1}.Release|Any CPU.Build.0 = Release|Any CPU
+		{22C23CAE-9219-4F54-9457-418E6DEEEAE2}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{22C23CAE-9219-4F54-9457-418E6DEEEAE2}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{22C23CAE-9219-4F54-9457-418E6DEEEAE2}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{22C23CAE-9219-4F54-9457-418E6DEEEAE2}.Release|Any CPU.Build.0 = Release|Any CPU
+		{1D2E555C-756F-461F-A6CE-D6D23894CDE3}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1D2E555C-756F-461F-A6CE-D6D23894CDE3}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1D2E555C-756F-461F-A6CE-D6D23894CDE3}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1D2E555C-756F-461F-A6CE-D6D23894CDE3}.Release|Any CPU.Build.0 = Release|Any CPU
+		{B0C773D9-9233-4FE8-9411-92B104FDE7A4}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B0C773D9-9233-4FE8-9411-92B104FDE7A4}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B0C773D9-9233-4FE8-9411-92B104FDE7A4}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B0C773D9-9233-4FE8-9411-92B104FDE7A4}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A69B9E77-7096-4A59-8669-786370487D43}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A69B9E77-7096-4A59-8669-786370487D43}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A69B9E77-7096-4A59-8669-786370487D43}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A69B9E77-7096-4A59-8669-786370487D43}.Release|Any CPU.Build.0 = Release|Any CPU
+		{E8B52CC1-ED32-4740-977F-4B60020CD98B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E8B52CC1-ED32-4740-977F-4B60020CD98B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E8B52CC1-ED32-4740-977F-4B60020CD98B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E8B52CC1-ED32-4740-977F-4B60020CD98B}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal

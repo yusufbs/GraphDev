@@ -1,0 +1,189 @@
+<div class="manager-card">
+  <div class="tabs">
+    <button
+      class="tab-btn"
+      [class.active]="activeTab() === 'service'"
+      (click)="activeTab.set('service')"
+    >
+      Register Service
+    </button>
+    <button
+      class="tab-btn"
+      [class.active]="activeTab() === 'dependency'"
+      (click)="activeTab.set('dependency')"
+    >
+      Connect Dependency
+    </button>
+  </div>
+
+  @if (submissionSuccess()) {
+    <div class="alert alert-success">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"></polyline></svg>
+      {{ submissionSuccess() }}
+    </div>
+  }
+
+  @if (submissionError()) {
+    <div class="alert alert-error">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+      {{ submissionError() }}
+    </div>
+  }
+
+  <!-- Tab 1: Register Service Form -->
+  @if (activeTab() === 'service') {
+    <form class="form" (submit)="$event.preventDefault(); submitRegisterService()">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Service Name *</label>
+          <input
+            type="text"
+            placeholder="e.g. OrdersService"
+            [value]="serviceName()"
+            (input)="serviceName.set($any($event.target).value)"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label>Owner Team *</label>
+          <input
+            type="text"
+            placeholder="e.g. CheckoutSquad"
+            [value]="serviceOwnerTeam()"
+            (input)="serviceOwnerTeam.set($any($event.target).value)"
+            required
+          />
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Language / Framework</label>
+          <input
+            type="text"
+            placeholder="e.g. .NET 10 / C# 14"
+            [value]="serviceLanguage()"
+            (input)="serviceLanguage.set($any($event.target).value)"
+          />
+        </div>
+
+        <div class="form-group">
+          <label>Environment</label>
+          <select
+            [value]="serviceEnvironment()"
+            (change)="serviceEnvironment.set($any($event.target).value)"
+          >
+            <option value="Prod">Production</option>
+            <option value="Staging">Staging</option>
+            <option value="Dev">Development</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Description</label>
+        <textarea
+          rows="2"
+          placeholder="Service architectural purpose and responsibility..."
+          [value]="serviceDescription()"
+          (input)="serviceDescription.set($any($event.target).value)"
+        ></textarea>
+      </div>
+
+      <!-- Endpoints Subsection -->
+      <div class="endpoints-section">
+        <div class="endpoints-header">
+          <h4>Endpoints</h4>
+          <button type="button" class="btn btn-outline-sm" (click)="addEndpointRow()">+ Add Endpoint</button>
+        </div>
+
+        @for (ep of endpoints(); track $index) {
+          <div class="endpoint-row">
+            <select
+              [value]="ep.httpMethod"
+              (change)="updateEndpoint($index, 'httpMethod', $any($event.target).value)"
+            >
+              <option value="GET">GET</option>
+              <option value="POST">POST</option>
+              <option value="PUT">PUT</option>
+              <option value="DELETE">DELETE</option>
+              <option value="PATCH">PATCH</option>
+            </select>
+            <input
+              type="text"
+              placeholder="/api/v1/resource"
+              [value]="ep.path"
+              (input)="updateEndpoint($index, 'path', $any($event.target).value)"
+            />
+            <button type="button" class="btn-icon danger" (click)="removeEndpointRow($index)" title="Remove">✕</button>
+          </div>
+        }
+      </div>
+
+      <button type="submit" class="btn btn-primary submit-btn">Register Microservice</button>
+    </form>
+  }
+
+  <!-- Tab 2: Connect Dependency Form -->
+  @if (activeTab() === 'dependency') {
+    <form class="form" (submit)="$event.preventDefault(); submitConnectDependency()">
+      <div class="form-group">
+        <label>Source Microservice (Consumer / Caller) *</label>
+        <select
+          [value]="sourceServiceId()"
+          (change)="sourceServiceId.set($any($event.target).value)"
+          required
+        >
+          <option value="">-- Select Source Microservice --</option>
+          @for (s of store.nodes(); track s.serviceId) {
+            <option [value]="s.serviceId">{{ s.name }} ({{ s.environment }})</option>
+          }
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Target Microservice (Provider / Callee) *</label>
+        <select
+          [value]="targetServiceId()"
+          (change)="targetServiceId.set($any($event.target).value)"
+          required
+        >
+          <option value="">-- Select Target Microservice --</option>
+          @for (s of store.nodes(); track s.serviceId) {
+            <option [value]="s.serviceId">{{ s.name }} ({{ s.environment }})</option>
+          }
+        </select>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Communication Protocol</label>
+          <select
+            [value]="commType()"
+            (change)="commType.set($any($event.target).value)"
+          >
+            <option value="REST">REST (HTTP/HTTPS)</option>
+            <option value="gRPC">gRPC (Protobuf / HTTP/2)</option>
+            <option value="Kafka">Apache Kafka (Pub/Sub Event)</option>
+            <option value="RabbitMQ">RabbitMQ (AMQP)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Status</label>
+          <select
+            [value]="depStatus()"
+            (change)="depStatus.set($any($event.target).value)"
+          >
+            <option value="Active">Active</option>
+            <option value="Deprecated">Deprecated</option>
+            <option value="Broken">Broken</option>
+          </select>
+        </div>
+      </div>
+
+      <button type="submit" class="btn btn-primary submit-btn">Establish Dependency</button>
+    </form>
+  }
+</div>
