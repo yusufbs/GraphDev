@@ -1,4 +1,4 @@
-import {
+﻿import {
   Component,
   ElementRef,
   ViewChild,
@@ -121,7 +121,7 @@ export class TopologyViewerComponent implements OnInit, OnDestroy {
             'background-color': '#7f1d1d !important',
             'border-color': '#ef4444 !important',
             'border-width': 4,
-            'box-shadow': '0 0 20px #ef4444'
+            'underlay-color': '#ef4444', 'underlay-padding': '5px', 'underlay-opacity': 0.4
           }
         },
         {
@@ -259,3 +259,4 @@ export class TopologyViewerComponent implements OnInit, OnDestroy {
     this.cyInstance?.center();
   }
 }
+
